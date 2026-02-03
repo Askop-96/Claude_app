@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+vendor/
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Claude local settings (personal preferences)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Logs
+*.log
+logs/
+.claude/logs/
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.nyc_output/
+
+# Misc
+*.tmp
+*.temp
+.cache/

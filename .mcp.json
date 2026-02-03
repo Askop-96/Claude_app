@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "slack": {
+      "type": "http",
+      "url": "https://slack.mcp.anthropic.com/mcp",
+      "description": "Search and post to Slack channels"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://github.mcp.anthropic.com/mcp",
+      "description": "GitHub integration for PRs, issues, and repos"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-filesystem", "/home/user/Claude_app"],
+      "description": "File system access"
+    }
+  }
+}

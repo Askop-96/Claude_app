@@ -1,0 +1,121 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run format || pnpm exec prettier --write \"$CLAUDE_FILE_PATH\" || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/validate-bash.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/final-validation.sh"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/subagent-complete.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Glob(**)",
+      "Grep(**)",
+      "Write(apps/**)",
+      "Write(packages/**)",
+      "Write(services/**)",
+      "Write(libs/**)",
+      "Write(tools/**)",
+      "Write(docs/**)",
+      "Write(infrastructure/**)",
+      "Write(.claude/**)",
+      "Bash(bun *)",
+      "Bash(bun run build:*)",
+      "Bash(bun run lint:*)",
+      "Bash(bun run lint:file:*)",
+      "Bash(bun run test:*)",
+      "Bash(bun run test:file:*)",
+      "Bash(bun run typecheck:*)",
+      "Bash(pnpm *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(cargo *)",
+      "Bash(rustc *)",
+      "Bash(go *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(pip *)",
+      "Bash(pytest *)",
+      "Bash(ruff *)",
+      "Bash(mypy *)",
+      "Bash(swift *)",
+      "Bash(swiftc *)",
+      "Bash(dotnet *)",
+      "Bash(java *)",
+      "Bash(javac *)",
+      "Bash(gradle *)",
+      "Bash(./gradlew *)",
+      "Bash(mvn *)",
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(kubectl *)",
+      "Bash(helm *)",
+      "Bash(terraform *)",
+      "Bash(bq *)",
+      "Bash(curl *)",
+      "Bash(jq *)",
+      "Bash(yq *)",
+      "Bash(make *)",
+      "Bash(cmake *)",
+      "Bash(clang *)",
+      "Bash(gcc *)",
+      "Bash(g++ *)",
+      "Bash(eslint *)",
+      "Bash(prettier *)",
+      "Bash(tsc *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(sudo rm *)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | bash)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Write(**/secrets/**)",
+      "Write(**/*.pem)",
+      "Write(**/*.key)"
+    ]
+  }
+}
